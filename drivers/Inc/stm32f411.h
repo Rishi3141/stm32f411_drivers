@@ -99,6 +99,8 @@
 #define GPIOE_BASEADDR (AHB1_PERI_BASEADDR + 0x1000U)
 #define GPIOH_BASEADDR (AHB1_PERI_BASEADDR + 0x1C00U)
 #define RCC_BASEADDR   (AHB1_PERI_BASEADDR + 0x3800U)
+#define DMA1_BASEADDR  (AHB1_PERI_BASEADDR + 0x6000U)
+#define DMA2_BASEADDR  (AHB1_PERI_BASEADDR + 0x6400U)
 
 // Base addresses of peripherals connected to APB1 Bus
 #define I2C1_BASEADDR   (APB1_PERI_BASEADDR + 0x5400U)
@@ -116,6 +118,10 @@
 #define USART6_BASEADDR   (APB2_PERI_BASEADDR + 0x1400U)
 #define SYSCFG_BASEADDR   (APB2_PERI_BASEADDR + 0x3800U)
 
+// Pointers to peripherals
+
+#define DMA1  ((DMA_RegDef_t*) DMA1_BASEADDR)
+#define DMA2  ((DMA_RegDef_t*) DMA2_BASEADDR)
 
 
 #define GPIOA ((GPIO_RegDef_t*) GPIOA_BASEADDR)
@@ -133,6 +139,41 @@
 #define SYSCFG ((SYSCFG_Regdef_t*) SYSCFG_BASEADDR )
 #define RCC    ((RCC_RegDef_t*)RCC_BASEADDR)
 #define EXTI   ((EXTI_RegDef_t*)EXTI_BASEADDR)
+
+
+//   ########## DMA Related #############
+enum DMA_streams
+{
+      CR,     // Configuration register
+      NDTR,   // Number of data register
+      PAR,    // Peripharal address register
+      M0AR,   // Memory 0 addresss register  
+      M1AR,   // Memory 1 address register
+      FCR     // FIFO control Register
+} ;
+
+
+typedef struct 
+{
+ volatile uint32_t LISR ;  // Low interrupt status register
+ volatile uint32_t HISR ;  // High interrupt status register
+ volatile uint32_t LIFCR ; // Low interrupt flag clear register
+ volatile uint32_t HIFCR ; // high interrupt flag clear register
+ volatile uint32_t DMA_S0[6] ; // Stream 0 registers, access this through enum 'DMA_streams'
+ volatile uint32_t DMA_S1[6] ;
+ volatile uint32_t DMA_S2[6] ;
+ volatile uint32_t DMA_S3[6] ;
+ volatile uint32_t DMA_S4[6] ;
+ volatile uint32_t DMA_S5[6] ;
+ volatile uint32_t DMA_S6[6] ;
+ volatile uint32_t DMA_S7[6] ;
+
+      
+} DMA_RegDef_t;
+
+
+//  ##################################
+
 
 typedef struct
 {
