@@ -1,0 +1,21 @@
+git status
+
+
+
+git add .
+git commit -m "my description"
+git push
+
+
+# Switch to another branch :
+git checkout main
+
+# Merge one branch to another (After switching to receiving branch) :
+git merge branch2
+
+
+#delete a branch 
+git branch -d branch2
+
+# push a branch to github
+git push -u origin DMA_br1

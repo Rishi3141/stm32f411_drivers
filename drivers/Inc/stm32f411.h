@@ -168,7 +168,6 @@ typedef struct
  volatile uint32_t DMA_S6[6] ;
  volatile uint32_t DMA_S7[6] ;
 
-      
 } DMA_RegDef_t;
 
 
