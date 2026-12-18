@@ -10,6 +10,35 @@
 
 #include "stm32f411.h"
 
+enum DMA_CONF_STATUS
+{
+    DMA_SUCCESS,
+    DMA_CONFIG_FAILURE
+
+};
+
+enum DMA_STREAM_STATUS
+{
+    STREAM_ENABLED,
+    STREAM_DISABLED
+};
+
+enum DMA_STREAM
+{
+    STREAM0,
+    STREAM1,
+    STREAM2,
+    STREAM3,
+    STREAM4,
+    STREAM5,
+    STREAM6,
+    STREAM7
+
+};
+
+
+
+
 // ##### DMA_SxCR register related macros (configuration Macros) ######
 
 // Rishikesh NOTE : while writting some fields in DMA_SxCR make sure the EN bit is 0, 
@@ -50,6 +79,18 @@
 #define CH5 5
 #define CH6 6
 #define CH7 7
+
+
+// @stream_number 
+#define STREAM0 0
+#define STREAM1 1
+#define STREAM2 2
+#define STREAM3 3
+#define STREAM4 4
+#define STREAM5 5
+#define STREAM6 6
+#define STREAM7 7
+
 
 
 
