@@ -142,7 +142,7 @@
 
 
 //   ########## DMA Related #############
-enum DMA_streams
+enum DMA_streams    // use with DMA_Sx[NDTR]
 {
       CR,     // Configuration register
       NDTR,   // Number of data register
@@ -159,8 +159,8 @@ typedef struct
  volatile uint32_t HISR ;  // High interrupt status register
  volatile uint32_t LIFCR ; // Low interrupt flag clear register
  volatile uint32_t HIFCR ; // high interrupt flag clear register
- volatile uint32_t DMA_S0[6] ; // Stream 0 registers, access this through enum 'DMA_streams'
- volatile uint32_t DMA_S1[6] ;
+ volatile uint32_t DMA_S0[6] ; // Stream 0 registers : CR,NDTR,PAR,M0AR,M1AR and FCR
+ volatile uint32_t DMA_S1[6] ; // access these through enum 'DMA_streams'
  volatile uint32_t DMA_S2[6] ;
  volatile uint32_t DMA_S3[6] ;
  volatile uint32_t DMA_S4[6] ;
