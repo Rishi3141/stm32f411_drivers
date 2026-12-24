@@ -97,7 +97,7 @@ enum DMA_STREAM
 typedef struct 
 {
 
-    DMA_RegDef_t* peripheral ;  // receives the address of the DMA peripheral (DMA1 or DMA2)
+    DMA_RegDef_t* peripheral_addr ;  // receives the address of the DMA peripheral (DMA1 or DMA2)
     uint8_t stream_number    ;  // possible values : 0 to 7  
    
     uint8_t transfer_dir     ;  // possible values : P_TO_M, M_TO_P and M_TO_M
