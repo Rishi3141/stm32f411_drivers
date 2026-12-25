@@ -7,7 +7,7 @@
 int arr[2][100] ;
 
 
-f411_DMA_t* set_dma1(void)
+f411_DMA_t* set_dma2(void)
 {
     f411_DMA_t DMA_peri ;
     DMA_peri.peripheral_addr = DMA2 ;
@@ -65,18 +65,21 @@ void set_mem_peri_addr(f411_DMA_t* DMA,uint32_t data_number)
 
 int main()
 {
-    
-    f411_DMA_t* DMA ;
-    DMA = set_dma1() ;  // configures dma1 by calling DMA_configure within
     #define NUM_DATA 100U
+
+    // page number 185 for stream configuration procedure
+    f411_DMA_t* DMA ;
+    DMA = set_dma2() ;  // configures dma2 by calling DMA_configure within
     set_mem_peri_addr(DMA,NUM_DATA);
-   
+    
+    // Remaining item :
+    // configure the fifo usage in FCR 
+    //  Hardware FIFO limit: 16 bytes for STM32 DMA
+    // FTH bits must be selected based on : @Peripheral_Data_size and @burst_transfer_configuration
+    // if (for source) bytes_per_beat*num_of_beats > FIFO limit, this triggers FIFO error
 
-    DMA_stream_enable(DMA) ;
 
-
-
-
+    DMA_stream_enable(DMA) ; // this is the last step to start DMA
 
     return 0;
 }
