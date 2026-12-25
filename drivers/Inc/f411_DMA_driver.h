@@ -101,7 +101,7 @@ typedef struct
     uint8_t stream_number    ;  // possible values : 0 to 7  
    
     uint8_t transfer_dir     ;  // possible values : P_TO_M, M_TO_P and M_TO_M
-    uint8_t circ_mode_enable ;  // 1 to enable circular mode 
+    uint8_t circ_mode_enable ;  // 1 to enable circular mode, memory region 0 is default in circular mode 
     uint8_t peri_incr_mode    ;  // 1 to increment peripheral address, 0 otherwise
     uint8_t mem_incr_mode    ;  // 1 to increment memory address, 0 otherwise
     uint8_t peri_data_size   ;  // possible values : BYTE,HALF_WORD or WORD from @Peripheral_Data_size
